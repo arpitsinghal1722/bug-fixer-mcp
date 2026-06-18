@@ -1,17 +1,13 @@
 import schedule
-import subprocess
-import os
 import time
+import os
 
 
 def scan():
 
     if os.path.exists("logs/error.log"):
 
-        print("Error Found")
-        print("Running AI Fixer...")
-
-        subprocess.run(["python", "fixer.py"])
+        print("Error file found")
 
     else:
 
@@ -19,7 +15,6 @@ def scan():
 
 
 schedule.every(30).seconds.do(scan)
-
 
 while True:
 
